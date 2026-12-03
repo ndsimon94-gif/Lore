@@ -1,0 +1,281 @@
+.hero {
+  padding-top: calc(var(--header-h) + clamp(4rem, 10vw, 8rem));
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.title {
+  font-size: clamp(2.8rem, 6.4vw, 6rem);
+  line-height: 1;
+  margin-top: 1.5rem;
+  max-width: 18ch;
+}
+.title em {
+  color: var(--clay);
+}
+.intro {
+  max-width: 40rem;
+  margin: 2.5rem 0 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.block {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--rule);
+}
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.marks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.markTile {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.markTile figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.onPaper {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.onNight {
+  background: var(--night);
+  color: var(--night-ink);
+}
+.markBig {
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
+}
+.lockup {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+.lockup > span:last-child {
+  font-family: var(--font-sans);
+  font-size: clamp(0.55rem, 1vw, 0.72rem);
+  letter-spacing: 0.4em;
+  margin-right: -0.4em;
+  text-transform: uppercase;
+  color: var(--night-ink-2);
+}
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.notes p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.notes strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+}
+.swatches li {
+  aspect-ratio: 1 / 1.05;
+  border-radius: 4px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+}
+.swatches li[data-ink="dark"] {
+  color: var(--ink);
+}
+.swatches li[data-ink="light"] {
+  color: #efe6d6;
+}
+.swName {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.swHex {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  margin-top: 0.2rem;
+}
+.swRole {
+  margin-top: auto;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+.aside {
+  margin: 1.6rem 0 0;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.type {
+  display: grid;
+  gap: 2.5rem;
+}
+.type > div {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 0.4rem 2rem;
+  align-items: baseline;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.type :global(.label) {
+  margin: 0;
+}
+.use {
+  grid-column: 2;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
+.specDisplay {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 1.05;
+}
+.specRead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.5;
+  max-width: 36rem;
+}
+.specLabel {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.films {
+  padding-block: clamp(5rem, 10vw, 8rem);
+}
+.filmIntro {
+  max-width: 40rem;
+  margin: -1rem 0 2.5rem;
+  color: var(--night-ink-2);
+  font-size: 1.1rem;
+}
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2.5rem;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+}
+.specs article {
+  border-top: 1px solid var(--night-rule);
+  padding-top: 1.2rem;
+}
+.specs h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  margin: 0.6rem 0 0.8rem;
+}
+.specs p {
+  margin: 0;
+  color: var(--night-ink-2);
+  font-size: 0.98rem;
+}
+.specs em {
+  color: var(--night-ink);
+}
+.beatList {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--night-ink-2);
+}
+.beatList li {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dotted var(--night-rule);
+}
+.beatList span {
+  min-width: 2.6rem;
+  color: var(--ember);
+  font-variant-numeric: tabular-nums;
+}
+
+.open {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 50rem;
+  border-top: 1px solid var(--rule);
+}
+.open li {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.open strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .marks,
+  .notes,
+  .specs {
+    grid-template-columns: 1fr;
+  }
+  .type > div {
+    grid-template-columns: 1fr;
+  }
+  .use {
+    grid-column: 1;
+  }
+}
+
+/* Lining figures so record numbers never read as letters. */
+.lining {
+  font-variant-numeric: lining-nums;
+}

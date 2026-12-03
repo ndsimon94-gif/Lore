@@ -8,6 +8,7 @@ import { PlaceGlobe } from "@/components/story/PlaceGlobe";
 import { PlaybackProvider } from "@/components/story/Playback";
 import { StoryPlayer } from "@/components/story/StoryPlayer";
 import { Transcript } from "@/components/story/Transcript";
+import { recordLabel } from "@/brand/film";
 import type { ProtocolLevel } from "@/data/types";
 import { formatDuration, getAllStories, getRelated, getStoryBySlug } from "@/lib/stories";
 import styles from "./story.module.css";
@@ -69,9 +70,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
             <StoryPlayer
               media={story.video}
               poster={story.still ?? story.thumbnail}
-              title={story.title}
-              storyteller={story.storyteller}
-              language={story.language}
+              film={story}
               subtitleLanguages={story.subtitleLanguages}
               hasOriginalText={hasOriginalText}
             />
@@ -127,6 +126,10 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
               <div>
                 <dt>Length</dt>
                 <dd>About {formatDuration(story.duration)}</dd>
+              </div>
+              <div>
+                <dt>In the archive</dt>
+                <dd>{recordLabel(story.record)}</dd>
               </div>
             </dl>
           </header>

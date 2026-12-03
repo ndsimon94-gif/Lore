@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BUG, ramp, recordLabel } from "@/brand/film";
 import type { Language, StoryImage, StoryMedia } from "@/data/types";
 import { formatDuration } from "@/lib/stories";
+import { FilmBug } from "../film/FilmBug";
+import { FilmClosing } from "../film/FilmClosing";
+import { FilmOpening } from "../film/FilmOpening";
+import type { FilmStory } from "../film/types";
 import { Still } from "../Still";
 import { lineFor, usePlayback } from "./Playback";
 import styles from "./StoryPlayer.module.css";
@@ -15,22 +20,22 @@ import styles from "./StoryPlayer.module.css";
 export function StoryPlayer({
   media,
   poster,
-  title,
-  storyteller,
-  language,
+  film,
   subtitleLanguages,
   hasOriginalText,
 }: {
   media: StoryMedia;
   poster: StoryImage;
-  title: string;
-  storyteller: string;
-  language: Language;
+  film: FilmStory;
   subtitleLanguages: Language[];
   hasOriginalText: boolean;
 }) {
   const pb = usePlayback();
-  const [started, setStarted] = useState(false);
+  const { title, storyteller, language } = film;
+  const started = pb.phase !== "idle";
+  const inStory = pb.phase === "story";
+  // The mark arrives a moment after the story begins and leaves just before it ends.
+  const bugOpacity = inStory ? BUG.opacity * ramp(pb.time, BUG.delay, BUG.delay + BUG.fade) * (1 - ramp(pb.time, pb.duration - 1.5, pb.duration)) : 0;
   const [idle, setIdle] = useState(false);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -51,7 +56,6 @@ export function StoryPlayer({
   }, [pb.playing]);
 
   const toggle = () => {
-    setStarted(true);
     if (pb.playing) pb.pause();
     else pb.play();
   };
@@ -82,9 +86,10 @@ export function StoryPlayer({
 
   return (
     <div className={`${styles.stage} ${pb.readAlong ? styles.withPanel : ""}`}>
+      <div className={styles.frameWrap}>
       <div
         ref={frame}
-        className={`${styles.frame} ${idle ? styles.idle : ""}`}
+        className={`${styles.frame} ${idle ? styles.idle : ""} ${started && !inStory ? styles.packaged : ""}`}
         onPointerMove={wake}
         onKeyDown={onKey}
         role="region"
@@ -107,7 +112,7 @@ export function StoryPlayer({
           </video>
         ) : (
           <button type="button" className={styles.posterBtn} onClick={toggle} aria-label={pb.playing ? "Pause" : "Play the story"} tabIndex={-1}>
-            <Still image={poster} className={`${styles.poster} ${pb.playing ? styles.posterPlaying : ""}`} priority />
+            <Still image={poster} className={`${styles.poster} ${pb.playing && inStory ? styles.posterPlaying : ""}`} priority />
           </button>
         )}
 
@@ -125,10 +130,34 @@ export function StoryPlayer({
           </button>
         )}
 
-        {pb.simulated && started && (
+        {pb.simulated && inStory && (
           <p className={styles.demoNote}>
             Demo playback — no recording yet. Subtitles and transcript are simulated.
           </p>
+        )}
+
+        {/* The LORE film package: opening, the mark, closing. */}
+        <div className={styles.filmLayer}>
+          <FilmBug opacity={bugOpacity} />
+          {pb.phase === "opening" && <FilmOpening story={film} t={pb.phaseTime} />}
+          {(pb.phase === "closing" || pb.phase === "ended") && <FilmClosing story={film} t={pb.phase === "ended" ? 11 : pb.phaseTime} />}
+        </div>
+
+        {(pb.phase === "opening" || pb.phase === "closing") && (
+          <button type="button" className={styles.skip} onClick={pb.skip}>
+            {pb.phase === "opening" ? "Skip to the story" : "Skip"}
+          </button>
+        )}
+
+        {pb.phase === "ended" && (
+          <div className={styles.endPanel}>
+            <button type="button" className={styles.endBtn} onClick={pb.play}>
+              Watch again
+            </button>
+            <a href="#continue" className={styles.endBtn}>
+              Continue exploring
+            </a>
+          </div>
         )}
 
         <div className={styles.captions} aria-live="off">
@@ -192,6 +221,18 @@ export function StoryPlayer({
             </svg>
           </button>
         </div>
+      </div>
+
+      <p className={styles.mount}>
+        <span>
+          <span className={styles.mountMark}>LORE</span>
+          {recordLabel(film.record)}
+        </span>
+        <span>
+          Told in {language.name}
+          {subtitleLanguages.length > 0 && <> · Subtitles in {subtitleLanguages.map((l) => l.name).join(", ")}</>}
+        </span>
+      </p>
       </div>
 
       {pb.readAlong && <ReadAlong languageCode={language.code} />}

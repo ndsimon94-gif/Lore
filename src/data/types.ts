@@ -73,8 +73,20 @@ export interface StoryImage {
   };
 }
 
+/** One line in a film's closing credits. */
+export interface Credit {
+  role: string; // "Recorded by", "Translation", "Subtitles"…
+  name: string;
+}
+
 export interface Story {
   id: string;
+  /**
+   * The story's record number in the archive, like an accession number in a
+   * library. Shown on the film's title card ("Record 0001") and story page.
+   * Never reused, even if a story is withdrawn.
+   */
+  record: number;
   slug: string;
   title: string;
   /** A title in the original language, if the storyteller gives one. */
@@ -113,6 +125,9 @@ export interface Story {
   thumbnail: StoryImage;
   /** A wider still used on story pages and the featured slot. */
   still?: StoryImage;
+
+  /** Everyone who helped bring the recording to the archive, for the closing credits. */
+  credits?: Credit[];
 
   /** A short line spoken in the story, if the storyteller is happy for it to be quoted. */
   pullQuote?: string;
